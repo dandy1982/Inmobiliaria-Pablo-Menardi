@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Pablo Menardi Negocios Inmobiliarios. Especialistas en ventas, alquileres, tasaciones, asesoramientos y administraciones en Villa María, Argentina.">
+    <meta name="keywords"
+        content="inmobiliaria villa maria, inmobiliaria hernando, pablo menardi, casas en villa maria, alquileres, tasaciones, negocios inmobiliarios, administraciones">
+    <title>Pablo Menardi | Negocios Inmobiliarios en Villa María y Hernando</title>
+
+    <!-- Preconnect para rendimiento -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- CSS Moderno: Google Fonts Inter (tipografía limpia y moderna) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <!-- SEO Técnico: Schema Markup para Negocio Local -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "name": "Pablo Menardi Negocios Inmobiliarios",
+      "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200",
+      "description": "Ventas, alquileres, tasaciones, asesoramientos y administraciones en Villa María, Córdoba.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Lisandro de La Torre 390",
+        "addressLocality": "Villa María",
+        "addressRegion": "CBA",
+        "postalCode": "5900",
+        "addressCountry": "AR"
+      },
+      "telephone": "0353 484-8495",
+      "email": "pablomenardi.78@hotmail.com"
+    }
+    </script>
+
+    <style>
+        /* =========================================================================
+           DECISIONES CLAVE DE DISEÑO:
+           1. Variables CSS (Custom Properties): Paleta actualizada a Rojo y Negro (Branding Pablo Menardi).
+           2. Paleta [ROJO_NEGRO]: Proyecta lujo moderno, dinamismo y la identidad corporativa de la marca.
+           3. Tipografía Fluida con `clamp()`: Garantiza que el tamaño de las fuentes y espaciados sean perfectos en cualquier resolución desde móvil hasta 4K.
+        ========================================================================= */
+        :root {
+            /* Colores */
+            --color-primary: #D2232A;
+            /* Rojo branding */
+            --color-primary-hover: #A91920;
+            --color-bg-dark: #0A0A0A;
+            /* Negro profundo */
+            --color-bg-surface: #171717;
+            /* Gris oscuro para el grid */
+            --color-text-main: #FAFAFA;
+            /* Blanco humo */
+            --color-text-muted: #A3A3A3;
+            /* Gris medio */
+            --color-border: rgba(255, 255, 255, 0.08);
+
+            /* Tipografía Fluida */
+            --font-size-hero: clamp(2.5rem, 5vw + 1rem, 5rem);
+            --font-size-h2: clamp(2rem, 3vw + 1rem, 3.5rem);
+            --font-size-h3: clamp(1.25rem, 2vw + 1rem, 1.75rem);
+            --font-size-base: clamp(1rem, 1vw + 0.5rem, 1.125rem);
+
+            /* Espaciado */
+            --spacing-section: clamp(4rem, 8vw, 8rem);
+            --border-radius: 1.5rem;
+            --transition: 0.3s ease;
+        }
+
+        /* Reseteo Base */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-dark);
+            color: var(--color-text-main);
+            font-size: var(--font-size-base);
+            /* Scroll suave nativo para la navegación */
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        section[id],
+        article[id],
+        div[id] {
+            scroll-margin-top: 140px !important;
+        }
+
+        body {
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Utilidades / Componentes */
+        .color-primary {
+            color: var(--color-primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-primary);
+            color: var(--color-text-main);
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(210, 35, 42, 0.25);
+        }
+
+        /* Animaciones JS-Targeted */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header / Navegación */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            background-color: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+            transition: background-color var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo Pablo Menardi */
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            display: inline-flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo .brand-name {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo .brand-name span {
+            font-weight: 400;
+            /* 'menardi' es más fino en el logo original */
+            color: var(--color-primary);
+        }
+
+        .logo .sub-brand {
+            font-size: 0.38em;
+            letter-spacing: 0.35em;
+            font-weight: 400;
+            color: var(--color-text-muted);
+            margin-top: 6px;
+            margin-left: 2px;
+            text-transform: uppercase;
+        }
+
+        .stripe-accent {
+            color: var(--color-primary);
+            margin-right: 8px;
+            letter-spacing: -4px;
+            font-weight: 800;
+            font-family: monospace;
+            /* Para barras limpias */
+            transform: scaleY(1.2);
+            display: inline-block;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--color-primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-text-main);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            /* Patrón sutil para dar textura al fondo oscuro (destellos rojos) */
+            background-image: radial-gradient(circle at 15% 50%, rgba(210, 35, 42, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.02), transparent 25%);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+        }
+
+        .hero h1 {
+            font-size: var(--font-size-hero);
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: var(--color-text-muted);
+            margin-bottom: 3rem;
+            max-width: 950px;
+        }
+
+        .hero-metrics {
+            margin-top: 4rem;
+            display: flex;
+            gap: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .metric span {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Sección Bento Grid (Servicios) */
+        .features {
+            padding: var(--spacing-section) 0;
+            background-color: var(--color-bg-dark);
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: var(--font-size-h2);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--color-text-muted);
+            max-width: 600px;
+        }
+
+        /* Bento Grid Layout (Tarjetas Simétricas) */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .bento-card {
+            background-color: var(--color-bg-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+            position: relative;
+            overflow: hidden;
+            min-height: 350px;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(210, 35, 42, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .bento-icon {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            /* Resaltador sutil */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            background: rgba(210, 35, 42, 0.1);
+            border-radius: 12px;
+        }
+
+        .bento-card h3 {
+            font-size: var(--font-size-h3);
+            margin-bottom: 0.75rem;
+            color: var(--color-text-main);
+        }
+
+        .bento-card p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Imagen embebida en tarjeta Bento - Lazy Loaded desde HTML */
+        .bento-img-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .bento-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Filtro oscuro encima de la imagen para que el texto sea legible */
+            filter: brightness(0.4) contrast(1.2);
+            transition: filter var(--transition), transform 0.5s ease;
+        }
+
+        .bento-card:hover .bento-img-container img {
+            filter: brightness(0.3);
+            transform: scale(1.05);
+        }
+
+        .bento-card-content {
+            position: relative;
+            z-index: 2;
+            /* Sobre la imagen */
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        /* Testimonios (Social Proof) */
+        .testimonials {
+            padding: var(--spacing-section) 0;
+            background-color: var(--color-bg-surface);
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--color-bg-dark);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--color-border);
+        }
+
+        .quote-icon {
+            color: var(--color-primary);
+            font-size: 3rem;
+            line-height: 0.5;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-primary);
+            color: var(--color-text-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            color: var(--color-text-main);
+        }
+
+        .author-info span {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        /* CTA Section y Footer Unidos */
+        .cta-section {
+            padding: var(--spacing-section) 0 4rem;
+            text-align: center;
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="100" height="100" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="1"/></svg>');
+        }
+
+        .cta-box {
+            background: linear-gradient(145deg, rgba(26, 26, 26, 1) 0%, rgba(10, 10, 10, 1) 100%);
+            border: 1px solid rgba(210, 35, 42, 0.2);
+            padding: 4rem 2rem;
+            border-radius: var(--border-radius);
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(210, 35, 42, 0.08), transparent 60%);
+            pointer-events: none;
+        }
+
+        .cta-box h2 {
+            font-size: var(--font-size-h2);
+            margin-bottom: 1rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2.5rem 0;
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .contact-item svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--color-primary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: #FFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float svg {
+            width: 35px;
+            height: 35px;
+            fill: currentColor;
+        }
+
+        /* Buscador Hero */
+        .hero-search {
+            background: rgba(23, 23, 23, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            max-width: 100%;
+        }
+
+        .search-field {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .search-field label {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .search-field select,
+        .search-field input {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            color: var(--color-text-main);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-field select option {
+            background: var(--color-bg-dark);
+        }
+
+        .btn-search {
+            background-color: var(--color-primary);
+            color: var(--color-text-main);
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0 2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .btn-search:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Propiedades Destacadas — carrusel infinito cuando hay > 3 tarjetas */
+        .featured-properties {
+            padding: var(--spacing-section) 0;
+            background-color: var(--color-bg-surface);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .properties-grid {
+            /* Por defecto: grid normal (para ≤ 3 tarjetas)
+               JS lo convierte en carrusel cuando hay > 3 */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Modo carrusel — activado por JS */
+        .properties-carousel-wrap {
+            overflow: hidden;
+            position: relative;
+            margin-top: 3rem;
+            /* Gradiente fade en los bordes para lucir premium */
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 2rem;
+            width: max-content;
+            animation: carouselScroll var(--carousel-duration, 30s) linear infinite;
+        }
+
+        .carousel-track.paused,
+        .properties-carousel-wrap:hover .carousel-track {
+            animation-play-state: paused !important;
+        }
+
+        @keyframes carouselScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(var(--carousel-offset, -50%));
+            }
+        }
+
+        /* Tarjetas dentro del carrusel tienen ancho fijo */
+        .properties-carousel-wrap .property-card {
+            flex: 0 0 350px;
+            width: 350px;
+        }
+
+        .property-card {
+            background-color: var(--color-bg-dark);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            transition: transform var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(210, 35, 42, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .property-img {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .property-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .property-card:hover .property-img img {
+            transform: scale(1.05);
+        }
+
+        .img-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            width: 100%;
+            height: 100%;
+            scrollbar-width: none;
+            /* Hide scrollbar Firefox */
+            -ms-overflow-style: none;
+        }
+
+        .img-slider::-webkit-scrollbar {
+            display: none;
+            /* Hide scrollbar Chrome/Safari */
+        }
+
+        .img-slider img {
+            flex: 0 0 100%;
+            height: 100%;
+            object-fit: cover;
+            scroll-snap-align: center;
+            transition: transform 0.5s ease;
+        }
+
+        .property-card:hover .img-slider img {
+            transform: scale(1.05);
+        }
+
+        .photo-count {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            color: #fff;
+            padding: 0.25rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            pointer-events: none;
+            letter-spacing: 0.5px;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: background 0.2s ease, transform 0.2s ease;
+            padding: 0;
+            opacity: 0;
+        }
+
+        .property-img:hover .slider-btn {
+            opacity: 1;
+        }
+
+        .slider-btn:hover {
+            background: var(--color-primary);
+        }
+
+        .slider-btn.prev {
+            left: 0.5rem;
+        }
+
+        .slider-btn.next {
+            right: 0.5rem;
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--color-primary);
+            color: var(--color-text-main);
+            padding: 0.25rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .property-price {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background-color: rgba(10, 10, 10, 0.9);
+            color: var(--color-text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 800;
+            font-size: 1.2rem;
+            z-index: 2;
+        }
+
+        .property-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .property-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-main);
+            font-weight: 600;
+        }
+
+        .property-location {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        .consult-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+            padding: 0.6rem 1.4rem;
+            background-color: #25D366;
+            color: #fff;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+            align-self: flex-start;
+        }
+
+        .consult-btn:hover {
+            background: #1da851;
+            transform: translateY(-1px);
+        }
+
+        /* Media Queries (Responsive) */
+        @media (max-width: 1024px) {
+            .hero-metrics {
+                gap: 2rem;
+            }
+
+            .hero-search {
+                flex-direction: column;
+            }
+
+            .btn-search {
+                padding: 1rem;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                border-bottom: 1px solid var(--color-border);
+                transform: scaleY(0);
+                transform-origin: top;
+                transition: transform 0.3s ease;
+            }
+
+            nav ul.active {
+                transform: scaleY(1);
+            }
+
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+
+            nav a {
+                display: block;
+                padding: 1.5rem;
+                font-size: 1.1rem;
+            }
+
+            .hero {
+                padding-top: 120px;
+            }
+
+            .hero-metrics {
+                flex-direction: column;
+                gap: 1.5rem;
+                border-top: none;
+                padding-top: 0;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Semántico -->
+    <header>
+        <div class="container nav-container">
+            <!-- Logo Custom en Texto para imitar el diseño provisto -->
+            <a href="#" class="logo">
+                <span class="brand-name">
+                    <span class="stripe-accent">|||||</span>
+                    pablo<span>menardi</span>
+                </span>
+                <span class="sub-brand">..Negocios Inmobiliarios..</span>
+            </a>
+
+            <!-- Botón Menú Móvil -->
+            <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+                ☰
+            </button>
+
+            <!-- Menú de Navegación -->
+            <nav aria-label="Navegación principal">
+                <ul id="main-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="propiedades.html">Propiedades</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección 1: Hero -->
+        <section id="inicio" class="hero">
+            <div class="container fade-in">
+                <div class="hero-content">
+                    <h1>Tu inversión asegurada en <span class="color-primary">Villa María </span>y <span
+                            class="color-primary">Hernando</span>.</h1>
+                    <p>Expertos en tasaciones, ventas, alquileres y administración de propiedades en la región para
+                        resguardar y potenciar tu patrimonio.</p>
+
+                    <!-- Buscador Rápido — redirige a propiedades.html con filtros -->
+                    <form class="hero-search" id="hero-search-form">
+                        <div class="search-field">
+                            <label for="search-op">Operación</label>
+                            <select id="search-op" name="op">
+                                <option value="">Todas</option>
+                                <option value="Venta">Comprar</option>
+                                <option value="Alquiler">Alquilar</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label for="search-tipo">Tipo inmueble</label>
+                            <select id="search-tipo" name="tipo">
+                                <option value="">Todos</option>
+                                <option value="Casa">Casa</option>
+                                <option value="Departamento">Departamento</option>
+                                <option value="Dúplex">Dúplex</option>
+                                <option value="Lote">Lote</option>
+                                <option value="Local Comercial">Local Comercial</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label for="search-ubicacion">Ubicación</label>
+                            <input type="text" id="search-ubicacion" name="ubicacion"
+                                placeholder="Ej: Centro, Solares...">
+                        </div>
+                        <button type="submit" class="btn-search">Buscar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nueva Sección: Propiedades Destacadas -->
+        <section id="destacadas" class="featured-properties">
+            <div class="container">
+                <div class="section-header fade-in" style="margin-bottom: 2rem;">
+                    <h2>Propiedades <span class="color-primary">Destacadas</span></h2>
+                    <p>Las mejores oportunidades de inversión y vivienda seleccionadas cuidadosamente por nuestros
+                        corredores.</p>
+                </div>
+
+                <div class="properties-grid fade-in" id="properties-grid">
+                    <!-- Las propiedades se cargarán dinámicamente aquí desde Google Sheets -->
+                    <p style="text-align: center; color: var(--color-text-muted); grid-column: 1/-1; padding: 2rem;">
+                        Cargando propiedades disponibles...</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="propiedades.html" class="btn"
+                        style="background: transparent; border: 1px solid var(--color-primary); color: var(--color-text-main);">Ver
+                        todas las propiedades</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Servicios (Bento Grid) -->
+        <section id="servicios" class="features">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2>Nuestros <span class="color-primary">Servicios</span></h2>
+                    <p>Brindamos soluciones inmobiliarias integrales y profesionales, enfocadas en otorgarte la mayor
+                        seguridad y rentabilidad en cada operación.</p>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Tarjeta 1 (Ventas) -->
+                    <article class="bento-card fade-in">
+                        <div class="bento-img-container">
+                            <img src="assets/tarjeta_1.png" alt="Venta de Propiedades" loading="lazy">
+                        </div>
+                        <div class="bento-card-content">
+                            <h2>Ventas de Inmuebles</h2>
+                            <p style="color: #E5E5E5;">Posicionamos tu propiedad en el mercado al valor real para
+                                garantizar ventas ágiles y exitosas.</p>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 2 (Alquileres) -->
+                    <article class="bento-card fade-in">
+                        <div class="bento-img-container">
+                            <img src="assets/tarjeta_2.png" alt="Alquileres" loading="lazy">
+                        </div>
+                        <div class="bento-card-content">
+                            <h2>Alquileres</h2>
+                            <p style="color: #E5E5E5;">Gestión completa de locaciones. Vinculamos inquilinos confiables
+                                con propiedades de calidad.</p>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 3 (Tasaciones) -->
+                    <article class="bento-card fade-in">
+                        <div class="bento-img-container">
+                            <img src="assets/tarjeta_3.png" alt="Tasaciones" loading="lazy">
+                        </div>
+                        <div class="bento-card-content">
+                            <h2>Tasaciones</h2>
+                            <p style="color: #E5E5E5;">Valuaciones matemáticas y precisas, basadas en un análisis
+                                profundo del mercado de Villa María.</p>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 4 (Administraciones) -->
+                    <article class="bento-card fade-in">
+                        <div class="bento-img-container">
+                            <img src="assets/tarjeta_4.png" alt="Administraciones" loading="lazy">
+                        </div>
+                        <div class="bento-card-content">
+                            <h2>Administraciones</h2>
+                            <p style="color: #E5E5E5;">Tranquilidad para dueños y consorcios. Asumimos el trabajo
+                                administrativo asegurando una renta puntual y gestión eficiente.</p>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 5 (Asesoramientos) -->
+                    <article class="bento-card fade-in">
+                        <div class="bento-img-container">
+                            <img src="assets/tarjeta_5.png" alt="Asesoramiento Inmobiliario" loading="lazy">
+                        </div>
+                        <div class="bento-card-content">
+                            <h2>Asesoramientos</h2>
+                            <p style="color: #E5E5E5;">Consultoría jurídica y financiera para blindar tus inversiones
+                                patrimoniales.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Prueba Social -->
+        <section id="testimonios" class="testimonials">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2>Nuestra <span class="color-primary">Garantía</span></h2>
+                </div>
+
+                <div class="testimonials-grid">
+                    <article class="testimonial-card fade-in">
+                        <span class="quote-icon">"</span>
+                        <p class="testimonial-text">Confiamos la administración de nuestra propiedad y los alquileres a
+                            Pablo Menardi y, desde entonces, nos olvidamos de los problemas.</p>
+                        <div class="author">
+                            <div class="author-avatar">CL</div>
+                            <div class="author-info">
+                                <h4>Carlos L.</h4>
+                                <span>Propietario / Cliente Anual</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="testimonial-card fade-in">
+                        <span class="quote-icon">"</span>
+                        <p class="testimonial-text">La tasación fue sumamente realista. Gracias a sus recomendaciones
+                            logramos vender la casa en Villa María en tiempo récord.</p>
+                        <div class="author">
+                            <div class="author-avatar">MG</div>
+                            <div class="author-info">
+                                <h4>Mariela G.</h4>
+                                <span>Vendedora Particular</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 4: Contacto y CTA Doble -->
+        <section id="contacto" class="cta-section">
+            <div class="container fade-in">
+                <div class="cta-box">
+                    <h2>¿Qué estás <span class="color-primary">buscando</span> hoy?</h2>
+
+                    <div style="display: flex; gap: 1rem; justify-content: center; margin: 2rem 0; flex-wrap: wrap;">
+                        <a href="https://wa.me/5493534848495?text=Hola,%20quiero%20tasar%20mi%20propiedad"
+                            target="_blank" class="btn">Quiero Tasar/Vender</a>
+                        <a href="propiedades.html" class="btn"
+                            style="background-color: rgba(255,255,255,0.1); border: 1px solid var(--color-border); color: #fff;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" style="margin-right: 8px; vertical-align: middle;">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            Buscar Propiedad
+                        </a>
+                    </div>
+
+                    <div class="contact-details"
+                        style="margin-top: 3rem; border-top: 1px solid var(--color-border); padding-top: 2rem;">
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>Lisandro de La Torre 390, Villa María (5900), Argentina</span>
+                        </div>
+
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                </path>
+                            </svg>
+                            <span>0353 484-8495</span>
+                        </div>
+
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>pablomenardi.78@hotmail.com</span>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5493534848495" target="_blank" class="btn">Contáctanos por WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Botón Whatsapp Flotante Constante (presente en la mayoría de webs inmobiliarias líderes) -->
+    <a href="https://wa.me/5493534848495" class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+        aria-label="Escríbenos por WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827z">
+            </path>
+        </svg>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> Pablo Menardi Negocios Inmobiliarios. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JS Vanilla Ligero (Rendimiento optimizado) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Generación de Año para Footer
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // Interacción del Menú Móvil
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.getElementById('main-menu');
+            const navLinks = navMenu.querySelectorAll('a');
+
+            const toggleMenu = () => {
+                const isActive = navMenu.classList.toggle('active');
+                menuToggle.setAttribute('aria-expanded', isActive);
+                menuToggle.textContent = isActive ? '✕' : '☰';
+            };
+
+            menuToggle.addEventListener('click', toggleMenu);
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            // Intersection Observer para las animaciones Fade-In
+            const fadeElements = document.querySelectorAll('.fade-in');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            fadeElements.forEach(el => observer.observe(el));
+
+            // ==== CONEXIÓN CON GOOGLE SHEETS PARA CARGAR PROPIEDADES ====
+            const SHEET_ID = '1sRarSymMq-FABYBQtFTrj00j4ghgWZI2HCn6-P-Qb_I';
+            const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=Destacados`;
+
+            fetch(SHEET_URL)
+                .then(res => res.text())
+                .then(text => {
+                    // Limpiar la respuesta envuelta de Google Visualization API
+                    const jsonString = text.match(/google\.visualization\.Query\.setResponse\(([\s\S\w]+)\)/)[1];
+                    const data = JSON.parse(jsonString);
+                    const rows = data.table.rows;
+
+                    let html = '';
+                    rows.forEach(row => {
+                        const cols = row.c;
+                        if (!cols || !cols[0]) return;
+
+                        // Validar que la propiedad esté marcada como 'Visible' (Columna 11 es la L)
+                        const estado = cols[11] ? cols[11].v : '';
+                        if (estado !== 'Visible') return;
+
+                        const idProp = cols[0] ? cols[0].v : '';
+                        const titulo = cols[1] ? cols[1].v : 'Sin Título';
+                        const operacion = cols[2] ? cols[2].v : 'Venta';
+                        const tipo = cols[3] ? cols[3].v : '';
+                        const precioStr = cols[4] ? (cols[4].f || cols[4].v) : 'Consultar';
+                        const moneda = cols[5] ? cols[5].v : '';
+                        const ubicacion = cols[6] ? cols[6].v : '';
+                        const ambientes = cols[7] ? cols[7].v : '-';
+                        const banos = cols[8] ? cols[8].v : '-';
+                        const m2 = cols[9] ? cols[9].v : '-';
+                        const fotoIdOrUrl = cols[13] ? cols[13].v : '';
+
+                        // Parsear imagen: Soporta múltiples IDs o links separados por coma
+                        let imgHtml = '';
+                        let fotosCount = 0;
+                        if (fotoIdOrUrl) {
+                            const ids = fotoIdOrUrl.split(',').map(id => id.trim()).filter(id => id);
+                            fotosCount = ids.length;
+                            ids.forEach(id => {
+                                let imgUrl = id;
+                                if (!id.startsWith('http')) {
+                                    imgUrl = `https://drive.google.com/uc?id=${id}`;
+                                }
+                                imgHtml += `<img src="${imgUrl}" alt="${titulo}" loading="lazy">`;
+                            });
+                        }
+
+                        if (!imgHtml) {
+                            imgHtml = '<img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" alt="Fallback" loading="lazy">';
+                        }
+
+                        const badgeStyle = operacion.toLowerCase() === 'alquiler' ? 'style="background-color: #333;"' : '';
+
+                        const photoBadge = fotosCount > 1 ? `
+                            <div class="photo-count">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                                <span class="current-photo">1</span> DE ${fotosCount}
+                            </div>
+                            <button class="slider-btn prev" aria-label="Anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+                            <button class="slider-btn next" aria-label="Siguiente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                        ` : '';
+
+                        const waMsg = encodeURIComponent(`Hola Pablo! Quiero consultar sobre la propiedad [Ref: ${idProp}] - ${titulo} (${ubicacion}).`);
+
+                        html += `
+                            <div class="property-card">
+                                <div class="property-img" title="Desliza para ver más fotos">
+                                    <span class="property-badge" ${badgeStyle}>${operacion}</span>
+                                    ${photoBadge}
+                                    <div class="property-price">${moneda} ${precioStr}</div>
+                                    <div class="img-slider">
+                                        ${imgHtml}
+                                    </div>
+                                </div>
+                                <div class="property-content">
+                                    <h3 class="property-title">${titulo}</h3>
+                                    <div class="property-location">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                            <circle cx="12" cy="10" r="3"></circle>
+                                        </svg>
+                                        ${ubicacion}
+                                    </div>
+                                    <div class="property-features">
+                                        <div class="feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>${m2} m²</div>
+                                        <div class="feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20"></path><path d="M5 20V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path><path d="M9 16v4"></path><path d="M15 16v4"></path></svg>${ambientes} Amb</div>
+                                        <div class="feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>${banos} Baños</div>
+                                    </div>
+                                    <a href="https://wa.me/5493534848495?text=${waMsg}" target="_blank" rel="noopener" class="consult-btn">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827z"/></svg>
+                                        Consultar
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    const grid = document.getElementById('properties-grid');
+                    if (html) {
+                        grid.innerHTML = html;
+
+                        // ===== APLICAR LOGICA DE CARRUSEL (SLIDER) A LAS TARJETAS RECIEN INYECTADAS =====
+                        const cards = grid.querySelectorAll('.property-card');
+                        cards.forEach(card => {
+                            const slider = card.querySelector('.img-slider');
+                            const photoCounter = card.querySelector('.current-photo');
+                            const prevBtn = card.querySelector('.slider-btn.prev');
+                            const nextBtn = card.querySelector('.slider-btn.next');
+
+                            if (slider && photoCounter) {
+                                // Actualizar num al hacer scroll manua / táctil
+                                slider.addEventListener('scroll', () => {
+                                    const index = Math.round(slider.scrollLeft / slider.clientWidth);
+                                    photoCounter.textContent = index + 1;
+                                });
+
+                                // Flechas de navegacion
+                                if (prevBtn && nextBtn) {
+                                    prevBtn.addEventListener('click', (e) => {
+                                        e.preventDefault();
+                                        slider.scrollBy({ left: -slider.clientWidth, behavior: 'smooth' });
+                                    });
+                                    nextBtn.addEventListener('click', (e) => {
+                                        e.preventDefault();
+                                        slider.scrollBy({ left: slider.clientWidth, behavior: 'smooth' });
+                                    });
+                                }
+                            }
+                        });
+
+                    } else {
+                        grid.innerHTML = '<p style="text-align: center; color: var(--color-text-muted); grid-column: 1/-1; padding: 2rem;">No hay propiedades publicadas en este momento.</p>';
+                    }
+
+                    // ===== CARRUSEL INFINITO (cuando hay > 3 propiedades) =====
+                    const cards = grid.querySelectorAll('.property-card');
+                    if (cards.length > 3) {
+                        // 1. Crear el contenedor envolvente (overflow hidden)
+                        const wrap = document.createElement('div');
+                        wrap.className = 'properties-carousel-wrap';
+
+                        // 2. Crear el track animado
+                        const track = document.createElement('div');
+                        track.className = 'carousel-track';
+
+                        // 3. Mover las tarjetas al track
+                        cards.forEach(c => track.appendChild(c));
+
+                        // 4. Clonar todas las tarjetas para el efecto loop continuo
+                        const origCount = track.children.length;
+                        Array.from(track.children).forEach(c => {
+                            track.appendChild(c.cloneNode(true));
+                        });
+
+                        wrap.appendChild(track);
+
+                        // 5. Reemplazar el grid por el wrapper
+                        grid.style.display = 'none';
+                        grid.parentNode.insertBefore(wrap, grid);
+
+                        // 6. Calcular el offset real (anchura de los originales + gaps)
+                        // Se usa CSS var para no depender de JS layout
+                        const cardWidth = 350;
+                        const gap = 32; // 2rem = 32px
+                        const totalWidth = origCount * (cardWidth + gap);
+
+                        // Duración proporcional a la cantidad de tarjetas (25s por 3 tarj.)
+                        const duration = Math.max(20, origCount * 8);
+                        track.style.setProperty('--carousel-duration', duration + 's');
+                        track.style.setProperty('--carousel-offset', '-' + totalWidth + 'px');
+                        // Sobreescribir el % con px exactos
+                        track.style.animation = `carouselScroll ${duration}s linear infinite`;
+                        track.style.setProperty('--carousel-offset', `-${totalWidth}px`);
+
+                        // Re-definir la animación con px en lugar de %
+                        const styleTag = document.createElement('style');
+                        styleTag.textContent = `
+                            .carousel-track {
+                                animation: carouselScrollPx ${duration}s linear infinite;
+                            }
+                            @keyframes carouselScrollPx {
+                                0%   { transform: translateX(0); }
+                                100% { transform: translateX(-${totalWidth}px); }
+                            }
+                        `;
+                        document.head.appendChild(styleTag);
+
+                        // 7. Pausar al hacer hover
+                        wrap.addEventListener('mouseenter', () => track.classList.add('paused'));
+                        wrap.addEventListener('mouseleave', () => track.classList.remove('paused'));
+
+                        // 8. Vincular slider buttons de los clones también
+                        wrap.querySelectorAll('.property-card').forEach(card => {
+                            const slider = card.querySelector('.img-slider');
+                            const counter = card.querySelector('.current-photo');
+                            const prevBtn = card.querySelector('.slider-btn.prev');
+                            const nextBtn = card.querySelector('.slider-btn.next');
+                            if (!slider || !counter) return;
+                            slider.addEventListener('scroll', () => {
+                                const idx = Math.round(slider.scrollLeft / slider.clientWidth);
+                                counter.textContent = idx + 1;
+                            });
+                            prevBtn?.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); slider.scrollBy({ left: -slider.clientWidth, behavior: 'smooth' }); });
+                            nextBtn?.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); slider.scrollBy({ left: slider.clientWidth, behavior: 'smooth' }); });
+                        });
+                    }
+                })
+                .catch(err => {
+                    console.error('Error fetching properties:', err);
+                    document.getElementById('properties-grid').innerHTML = '<p style="text-align: center; color: var(--color-text-muted); grid-column: 1/-1; padding: 2rem;">Error al cargar las propiedades. Inténtalo más tarde.</p>';
+                });
+
+        });
+
+        // ===== BUSCADOR HERO → redirige a propiedades.html con filtros =====
+        document.getElementById('hero-search-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const op = document.getElementById('search-op').value;
+            const tipo = document.getElementById('search-tipo').value;
+            const ubicacion = document.getElementById('search-ubicacion').value.trim();
+
+            const params = new URLSearchParams();
+            if (op) params.set('op', op);
+            if (tipo) params.set('tipo', tipo);
+            if (ubicacion) params.set('ubicacion', ubicacion);
+
+            window.location.href = 'propiedades.html' + (params.toString() ? '?' + params.toString() : '');
+        });
+    </script>
+</body>
+
+</html>
